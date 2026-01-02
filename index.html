@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MPS SILVERS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>MPS SILVERS</h2>
+  <div class="nav">
+    <button class="active" onclick="showPage('sales', this)">Sales Entry</button>
+    <button onclick="showPage('history', this)">Sales History</button>
+    <button onclick="showPage('stock', this)">View Stock</button>
+  </div>
+</header>
+
+<!-- SALES ENTRY -->
+<section id="sales" class="page">
+  <h3>Sales Entry</h3>
+
+  <div class="layout">
+    <div class="form">
+      <input id="bill" placeholder="Billing Number">
+      <input id="customer" placeholder="Customer Name">
+      <input type="date" id="date">
+      <input id="item" placeholder="Item Name">
+      <input id="weight" placeholder="Weight (grams)">
+      <input id="rate" placeholder="Rate ₹ / gram">
+      <input id="cash" placeholder="Cash ₹" readonly>
+      <input id="balance" placeholder="Balance ₹">
+      <button onclick="addSale()">+ Add Entry</button>
+    </div>
+
+    <div class="totals">
+      <h4>Sold Totals</h4>
+      <p>Total Sold Weight: <span id="totalWeight">0.000 g</span></p>
+      <p>Total Sold Cash: <span id="totalCash">₹ 0.00</span></p>
+      <p>Total Sold Balance: <span id="totalBalance">₹ 0.00</span></p>
+      <p>Total Entries: <span id="entries">0</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- SALES HISTORY -->
+<section id="history" class="page hidden">
+  <h3>Sales History</h3>
+  <input type="date" onchange="filterHistory(this.value)">
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Bill</th>
+        <th>Customer</th>
+        <th>Item</th>
+        <th>Weight</th>
+        <th>Cash</th>
+        <th>Balance</th>
+      </tr>
+    </thead>
+    <tbody id="historyBody"></tbody>
+  </table>
+</section>
+
+<!-- STOCK -->
+<section id="stock" class="page hidden">
+  <h3>Stock Purchase</h3>
+
+  <input type="date" id="stockDate">
+  <input id="stockItem" placeholder="Item Name">
+  <input id="stockWeight" placeholder="Weight (grams)">
+  <button onclick="addStock()">Add Purchase</button>
+
+  <h3 style="margin-top:20px">View Stock (All Purchases)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Item</th>
+        <th>Purchased Weight</th>
+      </tr>
+    </thead>
+    <tbody id="stockBody"></tbody>
+  </table>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
